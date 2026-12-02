@@ -26,6 +26,4 @@ jobs:
           DISCORD_TOKEN: ${{ secrets.DISCORD_TOKEN }}
           CLIENT_ID: ${{ secrets.CLIENT_ID }}
           GUILD_ID: ${{ secrets.GUILD_ID }}
-          SUPPORT_ROLE_ID: ${{ secrets.SUPPORT_ROLE_ID }}
-          TICKET_CATEGORY_ID: ${{ secrets.TICKET_CATEGORY_ID }}
-          LOG_CHANNEL_ID: ${{ secrets.LOG_CHANNEL_ID }}
+          
