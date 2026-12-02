@@ -1,0 +1,31 @@
+name: MadBot
+
+on:
+  workflow_dispatch:
+
+jobs:
+  run-bot:
+    name: MadBot
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout MadBot
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Install Dependencies
+        run: npm install
+
+      - name: Start MadBot
+        run: npm start
+        env:
+          DISCORD_TOKEN: ${{ secrets.DISCORD_TOKEN }}
+          CLIENT_ID: ${{ secrets.CLIENT_ID }}
+          GUILD_ID: ${{ secrets.GUILD_ID }}
+          SUPPORT_ROLE_ID: ${{ secrets.SUPPORT_ROLE_ID }}
+          TICKET_CATEGORY_ID: ${{ secrets.TICKET_CATEGORY_ID }}
+          LOG_CHANNEL_ID: ${{ secrets.LOG_CHANNEL_ID }}
